@@ -6,6 +6,7 @@ from src.application.use_cases.attachmnts.delete_attacment_use_case import Delet
 from src.application.use_cases.attachmnts.download_attachment_use_case import DownloadAttachmentUseCase
 from src.application.use_cases.attachmnts.list_ticket_attachments_use_case import ListTicketAttachmentsUseCase
 from src.application.use_cases.attachmnts.upload_attachment_use_case import UploadAttachmentUseCase
+from src.application.use_cases.auth.login_with_google_use_case import LoginWithGoogleUseCase
 from src.application.use_cases.tickets.add_ticket_comment_use_case import AddTicketCommentUseCase
 from src.application.use_cases.tickets.create_ticket_use_case import (
     CreateTicketUseCase,
@@ -57,6 +58,14 @@ class Container:
     def google_auth_client(self) -> GoogleOAuthClient:
         return GoogleOAuthClient(
             google_client_id=self.settings.google_client_id,
+        )
+
+    def login_with_google_use_case(self) -> LoginWithGoogleUseCase:
+        return LoginWithGoogleUseCase(
+            google_auth_client=self.google_auth_client(),
+            token_service=self.token_service(),
+            user_repository=self.user_repository(),
+            unit_of_work=self.unit_of_work(),
         )
 
     def token_service(self) -> JWTTokenService:
