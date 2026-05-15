@@ -1,0 +1,38 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Local env files
+.env
+.env.*
+
+# Packaging
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Logs
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+
+# Alembic
+alembic.ini
+
+.idea/

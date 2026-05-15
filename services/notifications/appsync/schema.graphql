@@ -1,0 +1,44 @@
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
+
+type Query {
+  health: String!
+}
+
+type Mutation {
+  publishNotification(input: PublishNotificationInput!): NotificationEvent!
+}
+
+type Subscription {
+  onNotification(userId: ID!): NotificationEvent
+    @aws_subscribe(mutations: ["publishNotification"])
+}
+
+input PublishNotificationInput {
+  id: ID!
+  userId: ID!
+  ticketId: ID
+  type: NotificationType!
+  title: String!
+  message: String!
+  createdAt: AWSDateTime!
+}
+
+type NotificationEvent {
+  id: ID!
+  userId: ID!
+  ticketId: ID
+  type: NotificationType!
+  title: String!
+  message: String!
+  createdAt: AWSDateTime!
+}
+
+enum NotificationType {
+  TICKET_ASSIGNED
+  TICKET_COMMENTED
+  TICKET_STATUS_CHANGED
+}

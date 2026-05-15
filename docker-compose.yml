@@ -1,0 +1,82 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ordibi-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ordibi_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yneerdav}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ordibi_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-ordibi_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ordibi-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: services/app/Dockerfile
+    container_name: ordibi-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      APP_ENV: ${APP_ENV:-local}
+      DEBUG: ${DEBUG:-true}
+      API_PREFIX: ${API_PREFIX:-/api/v1}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-secret}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-1440}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./services/app/src:/app/src
+      - ./services/app/storage:/app/storage
+      - ./services/database-layer/database_layer:/app/database_layer
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "
+        uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+    networks:
+      - ordibi-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ordibi-frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - backend
+    command: npm run dev -- --host 0.0.0.0
+    networks:
+      - ordibi-network
+
+volumes:
+  ordibi_postgres_data:
+  frontend_node_modules:
+
+networks:
+  ordibi-network:
+    driver: bridge

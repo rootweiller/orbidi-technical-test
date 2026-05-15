@@ -1,0 +1,41 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python packaging
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Local env files
+.env
+.env.*
+
+# Logs
+*.log
+pytest.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# MyPy and pytest caches
+.mypy_cache/
+.pytest_cache/
+
+# Uvicorn / Python runtime
+gunicorn.sock
+
+# Poetry
+poetry.lock
+.idea/.env

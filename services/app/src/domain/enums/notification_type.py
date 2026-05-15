@@ -1,0 +1,7 @@
+from enum import StrEnum
+
+
+class NotificationType(StrEnum):
+    TICKET_ASSIGNED = "TICKET_ASSIGNED"
+    TICKET_COMMENTED = "TICKET_COMMENTED"
+    TICKET_STATUS_CHANGED = "TICKET_STATUS_CHANGED"
