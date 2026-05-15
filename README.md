@@ -101,7 +101,7 @@ docker compose down
 
 A continuación se muestra una vista del tablero de tickets en el frontend:
 
-![Interfaz de Tickets](docs/screenshots/tickets-dashboard.png)
+![Interfaz de Tickets](docs/screenshots/tickets-dashboard.jpeg)
 
 ## Comandos de desarrollo
 
