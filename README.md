@@ -6,7 +6,6 @@ Este repositorio contiene la aplicación **Ordibi**, un monorepo que agrupa:
 - `services/app/`: servicio backend FastAPI
 - `services/database-layer/`: capa de persistencia y migraciones SQLAlchemy/Alembic
 - `services/notifications/`: módulos y recursos para notificaciones
-- `infrastructure/`: infraestructura y apoyo del proyecto
 - `docker-compose.yml`: orquesta los servicios para desarrollo local
 
 ## Arquitectura general
